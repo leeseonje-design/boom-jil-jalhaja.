@@ -27,13 +27,19 @@ def main():
     model = joblib.load(Path(__file__).with_name("c414.joblib"))
     print("AKG C414 슈퍼카디오이드 · 2 kHz 대역 · 거리 1.5 m · 수평면 추정")
     while True:
-        choice = input("1 각도별 레벨 | 0 종료 > ").strip()
+        choice = input("1 각도별 레벨 | 2 두 배우 비교 | 0 종료 > ").strip()
         if choice == "0":
             return
         if choice == "1":
             angle = read_angle("마이크 기준 배우 방향(°): ")
             level = levels(model, angle, 0)[0]
             print(f"실측 최대 응답 대비 예상 레벨 {level:+.2f} dB")
+        elif choice == "2":
+            actor_a = read_angle("공통 기준 배우 A 방향(°): ")
+            actor_b = read_angle("공통 기준 배우 B 방향(°): ")
+            aim = read_angle("같은 기준으로 마이크가 향하는 방향(°): ")
+            a, b = levels(model, [actor_a, actor_b], aim)
+            print(f"A {a:+.2f} dB | B {b:+.2f} dB | 차이 {abs(a-b):.2f} dB")
         else:
             print("메뉴 번호를 선택하세요.")
 
